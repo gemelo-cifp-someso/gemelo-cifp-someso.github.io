@@ -73,6 +73,7 @@ button{font-family:inherit;color:inherit}
 #labVisor .caja{width:min(1100px,100%);height:min(760px,100%);background:#041c20;border:1px solid #2a6d6a;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 #labVisor .barra{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #1f5f5c}
 #labVisor .barra h3{margin:0;font-size:15px;flex:1}
+#labVisor .barra a.btn{text-decoration:none}
 #labVisor .zona{flex:1;min-height:0;position:relative;background:#02100f}
 #labVisor iframe,#labVisor canvas{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #labVisor .ayuda{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:#fff;background:#000b;padding:4px 12px;border-radius:14px;pointer-events:none}
@@ -508,7 +509,7 @@ select.mini{background:#0a1a2e;color:var(--texto);border:1px solid var(--linea);
   <div class="labTipos" id="labTipos"></div>
   <div class="labGrid" id="labGrid"></div>
 </section>
-<div id="labVisor" hidden><div class="caja"><div class="barra"><h3 id="labVTit">—</h3><button class="btn" id="labVCerrar">Cerrar</button></div><div class="zona" id="labVZona"></div></div></div>
+<div id="labVisor" hidden><div class="caja"><div class="barra"><h3 id="labVTit">—</h3><a class="btn" id="labVFuera" target="_blank" rel="noopener" hidden>Abrir en pestaña aparte ↗</a><button class="btn" id="labVCerrar">Cerrar</button></div><div class="zona" id="labVZona"></div></div></div>
 <button id="vivoPill" hidden aria-label="Someso en vivo: abrir datos en directo"><i></i><b>SOMESO EN VIVO</b><small></small><span class="sim" hidden>SIMULACIÓN</span></button>
 <div id="vivoVentana" hidden role="dialog" aria-label="Someso en vivo">
   <header><b>SOMESO EN VIVO</b><span id="vivoSim" hidden>SIMULACIÓN</span><small id="vivoHora"></small><button id="vivoCerrar" aria-label="Cerrar">✕</button></header>
@@ -1405,7 +1406,8 @@ let labV=null;
 function labCerrarVisor(){ $('labVisor').hidden=true; if(labV){ cancelAnimationFrame(labV.raf); labV.r?.dispose(); labV=null; } $('labVZona').replaceChildren(); }
 async function labAbrir(x){
   $('labVTit').textContent=x.titulo; $('labVisor').hidden=false; const zona=$('labVZona'); zona.replaceChildren();
-  if(x.tipo==='app'){ const f=document.createElement('iframe'); f.title=x.titulo; f.setAttribute('sandbox','allow-scripts allow-forms');
+  const fuera=$('labVFuera'); fuera.hidden=x.tipo!=='app'; if(x.tipo==='app') fuera.href=new URL(x.fuente,location.href).href;   // p. ej. para entrar en RV con las gafas
+  if(x.tipo==='app'){ const f=document.createElement('iframe'); f.title=x.titulo; f.setAttribute('sandbox','allow-scripts allow-forms'); f.allow='xr-spatial-tracking; fullscreen';
     f.src=x.fuente; zona.append(f); return; }
   // modelo 3D: escena propia con controles de órbita
   const cvs=document.createElement('canvas'), ay=document.createElement('div'); ay.className='ayuda'; ay.textContent='Arrastra para girar · rueda para acercar · botón derecho para desplazar'; zona.append(cvs,ay);

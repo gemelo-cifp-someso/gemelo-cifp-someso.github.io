@@ -2,6 +2,16 @@
   "_instrucciones": "Lista de elementos del Laboratorio. Cada elemento: tipo ('3d' o 'app'), titulo, familia (nombre exacto de la familia), autor, desc (una o dos frases), fuente (ruta del archivo dentro de docs/) y, opcionales, miniatura (ruta de una imagen) y ejemplo (true para marcarlo como EJEMPLO). Ver docs/lab/LEEME.md.",
   "elementos": [
     {
+      "id": "ensaio-viga-formigon-armado",
+      "tipo": "app",
+      "titulo": "Ensaio de vigas de formigón armado",
+      "familia": "Edificación y Obra Civil",
+      "autor": "Manuel Sanmartín",
+      "desc": "Ensaio a catro puntos con dúas vigas, a flexión e a cortante: como fisuran, cando cede o aceiro e cal avisa antes de romper. Tamén nas Meta Quest.",
+      "fuente": "lab/apps/ensaio-viga-formigon-armado/index.html",
+      "miniatura": "lab/miniaturas/ensaio-viga-formigon-armado.jpg"
+    },
+    {
       "id": "ej-angulos",
       "tipo": "app",
       "ejemplo": true,
