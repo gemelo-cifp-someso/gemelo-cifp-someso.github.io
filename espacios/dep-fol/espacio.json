@@ -1,0 +1,19 @@
+{
+  "id": "dep-fol",
+  "nombre": "Departamento de Formación y Orientación Laboral (FOL)",
+  "tipo": "departamento",
+  "familia": "FOL",
+  "estado": "construccion",
+  "responsable": "Inma",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

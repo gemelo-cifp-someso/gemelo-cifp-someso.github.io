@@ -1,0 +1,316 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rampas y escaleras accesibles</title>
+<style>
+:root{--ok:#3fd68a;--av:#ffc247;--mal:#ff5c5c;--lin:#2a6d6a;--ten:#9fc9c4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#041c20;color:#e9fffb;min-height:100vh;display:flex;justify-content:center;padding:16px}
+.c{background:#062a2e;border:1px solid var(--lin);border-radius:12px;padding:18px 22px;width:min(760px,100%)}
+h1{font-size:19px;margin:0 0 2px}p.sub{margin:0 0 14px;color:var(--ten);font-size:13px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;font:inherit;font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--lin);background:#02100f;color:var(--ten);cursor:pointer}
+.tabs button.on{background:#0d4a47;color:#fff;border-color:#3fb8ae}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--ten)}
+.val{display:flex;align-items:center;gap:10px;margin-top:4px}
+input[type=range]{flex:1;accent-color:#3fb8ae}
+select{flex:1;font:inherit;font-size:14px;padding:6px 8px;border-radius:7px;border:1px solid var(--lin);background:#02100f;color:#fff}
+label.chk{display:flex;align-items:center;gap:8px;margin-top:22px;color:#e9fffb}
+input[type=number]{width:84px;font-size:17px;padding:5px 8px;border-radius:7px;border:1px solid var(--lin);background:#02100f;color:#fff}
+svg{width:100%;height:auto;margin:14px 0 8px;background:#02100f;border:1px solid var(--lin);border-radius:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.t{background:#02100f;border:1px solid var(--lin);border-left:4px solid var(--s,var(--lin));border-radius:8px;padding:7px 10px}
+.t small{display:block;color:var(--ten);font-size:11.5px}.t b{font-size:17px}
+.nota{color:#7fb5af;font-size:11.5px;margin:10px 0 0}
+#v3{position:relative;height:300px;border:1px solid var(--lin);border-radius:10px;overflow:hidden;background:#02100f;margin-bottom:10px}
+#v3 span{position:absolute;left:10px;top:8px;font-size:11.5px;color:#7fb5af;pointer-events:none;z-index:1}
+#v3 canvas{display:block;width:100%;height:100%}
+.exp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.exp button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid #3fb8ae;background:#0d4a47;color:#fff;cursor:pointer}
+.exp button:disabled{opacity:.5;cursor:default}.exp small{color:#7fb5af;font-size:11.5px;flex:1;min-width:220px}
+[hidden]{display:none!important}
+@media (max-width:560px){.fila{grid-template-columns:1fr}}
+</style>
+<div class="c">
+  <h1>Rampas y escaleras accesibles</h1>
+  <p class="sub">Mete el desnivel y comprueba al momento si cumple el CTE DB-SUA.</p>
+  <div class="tabs"><button id="bR" class="on">Rampa</button><button id="bE">Escalera</button></div>
+
+  <div class="fila">
+    <label>Desnivel a salvar (cm)<div class="val"><input type="range" id="hR" min="10" max="400" step="1" value="80"><input type="number" id="h" min="10" max="400" step="1" value="80"></div></label>
+    <label id="lL">Longitud disponible en planta (cm) · opcional<div class="val"><input type="range" id="lR" min="0" max="2000" step="10" value="0"><input type="number" id="l" min="0" max="2000" step="10" value="0"></div></label>
+    <label id="lC" hidden>Contrahuella objetivo (cm)<div class="val"><input type="range" id="cR" min="13" max="18.5" step="0.5" value="17"><input type="number" id="c" min="13" max="18.5" step="0.5" value="17"></div></label>
+  </div>
+  <div class="fila" id="fH" hidden style="margin-top:10px">
+    <label>Huella (cm)<div class="val"><input type="range" id="huR" min="28" max="35" step="0.5" value="29"><input type="number" id="hu" min="28" max="35" step="0.5" value="29"></div></label>
+    <label>Tramos<div class="val"><select id="tr"><option value="1">1 tramo</option><option value="2r">2 tramos en la misma dirección</option><option value="2u">2 tramos con giro (ida y vuelta)</option></select></div></label>
+    <label>Uso del edificio<div class="val"><select id="uso">
+      <option value="doc">Docente (infantil/primaria), pública concurrencia, comercial</option>
+      <option value="viv">Residencial vivienda</option>
+      <option value="san">Sanitario (zonas de pacientes con giros)</option>
+      <option value="sano">Sanitario (otras zonas)</option>
+      <option value="resto" selected>Resto de casos (p. ej. centro de FP)</option></select></div></label>
+    <label>Personas que la usan<div class="val"><select id="per"><option value="25">hasta 25</option><option value="50">hasta 50</option><option value="100" selected>hasta 100</option><option value="999">más de 100</option></select></div></label>
+    <label class="chk"><input type="checkbox" id="acc" checked> Comunica con zona accesible</label>
+    <label class="chk"><input type="checkbox" id="pub" checked> Zona de uso público o sin ascensor alternativo</label>
+    <label>Ancho previsto (cm)<div class="val"><input type="range" id="anR" min="70" max="200" step="5" value="120"><input type="number" id="an" min="70" max="200" step="5" value="120"></div></label>
+  </div>
+
+  <svg id="dib" viewBox="0 0 700 230" aria-label="Perfil"></svg>
+  <div id="v3"><span>Vista 3D · arrastra para girar, rueda para acercar</span></div>
+  <div class="exp"><button id="bExp" disabled>Descargar DXF + SketchUp (.zip)</button><small id="expNota">El ZIP lleva un DXF (AutoCAD y otros CAD) y un DAE (Archivo › Importar en SketchUp). Medidas en metros.</small></div>
+  <div class="res" id="res"></div>
+  <p class="nota" id="nota"></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const OK='var(--ok)',AV='var(--av)',MAL='var(--mal)';
+let modo='rampa';
+// sliders y casillas enlazados
+[['hR','h'],['lR','l'],['cR','c'],['huR','hu'],['anR','an']].forEach(([a,b])=>{
+  $(a).oninput=()=>{$(b).value=$(a).value;calc()}; $(b).oninput=()=>{$(a).value=$(b).value;calc()};
+});
+['tr','uso','per','acc','pub'].forEach(id=>$(id).onchange=calc);
+$('bR').onclick=()=>{modo='rampa';calc()}; $('bE').onclick=()=>{modo='escalera';calc()};
+
+function tile(t,v,s){return `<div class="t" style="--s:${s||'var(--lin)'}"><small>${t}</small><b>${v}</b></div>`}
+const f1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const f2=x=>x.toFixed(2).replace('.',',');
+
+// CTE DB-SUA 1, 4.3: rampa de itinerario accesible: 10 % si L<3 m, 8 % si L<6 m, 6 % resto; tramos de 9 m como máximo
+function pmax(Lm){return Lm<3?10:Lm<6?8:6}
+function rampa(){
+  const h=+$('h').value, Ldisp=+$('l').value;
+  // longitud mínima que cumple
+  let L=h/0.10; if(L/100>=3){L=h/0.08; if(L/100>=6) L=h/0.06;}
+  const p=Ldisp>0? h/Ldisp*100 : h/L*100, Lus=Ldisp>0?Ldisp:L;
+  const lim=pmax(Lus/100), cumple=p<=lim+1e-9;
+  const tramos=Math.ceil(Lus/900), mesetas=tramos-1;
+  $('res').innerHTML=
+    tile('Longitud mínima que cumple', f1(L/100)+' m', OK)+
+    tile(Ldisp>0?'Pendiente con tu longitud':'Pendiente', f1(p)+' %', cumple?OK:MAL)+
+    tile('Pendiente máxima permitida', lim+' % (L '+(lim==10?'< 3':lim==8?'< 6':'≥ 6')+' m)', cumple?OK:MAL)+
+    tile('Tramos (máx. 9 m)', tramos+(mesetas?` · ${mesetas} meseta${mesetas>1?'s':''} ≥ 1,5 m`:''), tramos>1?AV:OK)+
+    tile('Longitud total con mesetas', f1((Lus+mesetas*150)/100)+' m', 'var(--lin)');
+  $('nota').textContent='Rampas en itinerario accesible (CTE DB-SUA 1, apartado 4.3). Con pendiente ≥ 6 % lleva pasamanos a ambos lados. Comprobación orientativa: el proyecto se justifica siempre con el CTE vigente.';
+  dibRampa(h,Lus,cumple,tramos);
+  // 3D: tramos y mesetas de 1,5 m; ancho de rampa accesible 1,20 m
+  const W=1.2, lt=Lus/tramos/100, ht=h/tramos/100, pz=[]; let x=0, y=0;
+  for(let k=0;k<tramos;k++){ pz.push({pts:[[x,0],[x+lt,0],[x+lt,y+ht],[x,y]],z0:0,w:W,col:cumple?0x3fd68a:0xff5c5c}); x+=lt; y+=ht;
+    if(k<tramos-1){ pz.push({pts:[[x,0],[x+1.5,0],[x+1.5,y],[x,y]],z0:0,w:W,col:0xffc247}); x+=1.5; } }
+  pon3D(pz);
+}
+// CTE DB-SUA 1, 4.2 (escaleras de uso general):
+//  huella ≥ 28 cm; contrahuella 13–18,5 cm; 54 ≤ 2C+H ≤ 70 cm; tramo ≥ 3 peldaños;
+//  altura por tramo ≤ 2,25 m en uso público o sin ascensor alternativo, ≤ 3,20 m en el resto;
+//  meseta en la misma dirección: longitud ≥ 1 m; con giro: anchura (fondo) ≥ ancho de la escalera.
+//  Tabla 4.1 (anchura útil mínima de tramo según uso y personas).
+function anchoMin(uso,per,acc){
+  let a;
+  if(uso==='viv') a=100;
+  else if(uso==='san') a=140;
+  else if(uso==='sano') a=120;
+  else if(uso==='doc') a=per<=25?80:per<=50?90:per<=100?100:110;
+  else a=per<=25?80:per<=50?90:100;          // resto de casos (para más de 100 personas: ver DB-SI)
+  if(acc&&a<100) a=100;                         // nota (2): si comunica con zona accesible, 1,00 m mínimo
+  return a;
+}
+function escalera(){
+  const h=+$('h').value, cObj=+$('c').value, H=+$('hu').value, tr=$('tr').value;
+  const per=+$('per').value, uso=$('uso').value, an=+$('an').value;
+  const n=Math.max(1,Math.round(h/cObj)), C=h/n, paso=2*C+H;
+  const nt=tr==='1'?1:2, n1=Math.ceil(n/nt), n2=n-n1;
+  const hMaxT=$('pub').checked?225:320, hT=n1*C;
+  const okC=C>=13&&C<=18.5, okP=paso>=54&&paso<=70, okH=H>=28;
+  const okN=n1>=3&&(nt===1||n2>=3), okT=hT<=hMaxT+1e-9;
+  const aMin=anchoMin(uso,per,$('acc').checked), okA=an>=aMin;
+  const M=tr==='2u'?Math.max(100,an):100;       // meseta
+  const Lpl=tr==='1'?(n-1)*H : tr==='2r'?(n1-1)*H+M+(n2-1)*H : Math.max(n1-1,n2-1)*H+M;
+  $('res').innerHTML=
+    tile('Peldaños', nt===1?n:`${n} (${n1} + ${n2})`, okN?OK:MAL)+
+    tile('Contrahuella real', f1(C)+' cm', okC?OK:MAL)+
+    tile('Regla de paso 2C + H', f1(paso)+' cm', okP?OK:MAL)+
+    tile(`Altura por tramo (máx. ${f2(hMaxT/100)} m)`, f2(hT/100)+' m'+(okT?'':' → más tramos'), okT?OK:MAL)+
+    tile('Ancho mínimo (CTE)', f2(aMin/100)+' m'+(uso==='resto'&&per>100?' · ver DB-SI':''), okA?OK:MAL)+
+    (nt===2?tile(tr==='2u'?'Meseta con giro (fondo ≥ ancho)':'Meseta (≥ 1 m)', f2(M/100)+' m', OK):'')+
+    tile('Longitud en planta', f2(Lpl/100)+' m'+(tr==='2u'?` · ancho total ≥ ${f2(2*an/100)} m`:''), 'var(--lin)');
+  $('nota').textContent='Escalera de uso general (CTE DB-SUA 1, apartado 4.2 y tabla 4.1): huella ≥ 28 cm, contrahuella 13–18,5 cm, 54 ≤ 2C + H ≤ 70 cm (lo más cómodo, 62–64 cm). En centros de primaria y secundaria los tramos deben ser rectos. Para la anchura de evacuación, consulta también el DB-SI. Comprobación orientativa.';
+  dibEscalera(h,n,n1,C,H,M,tr,okC&&okP&&okH&&okN&&okT&&okA);
+  // 3D
+  const col=(okC&&okP&&okH&&okN&&okT&&okA)?0x3fd68a:0xff5c5c, W=an/100, c=C/100, hu=H/100, m=M/100, pz=[];
+  const tramo=(x0,y0,k,dir)=>{ const pts=[[x0,0]]; let x=x0,y=y0; pts.push([x,y]);
+    for(let i=0;i<k;i++){ y+=c; pts.push([x,y]); x+=dir*hu; pts.push([x,y]); } pts.push([x,0]); return {pts,x,y}; };
+  if(tr==='1'){ const t=tramo(0,0,n,1); pz.push({pts:t.pts,z0:0,w:W,col}); }
+  else if(tr==='2r'){ const t1=tramo(0,0,n1,1); pz.push({pts:t1.pts,z0:0,w:W,col});
+    pz.push({pts:[[t1.x,0],[t1.x+m,0],[t1.x+m,t1.y],[t1.x,t1.y]],z0:0,w:W,col:0xffc247});
+    const t2=tramo(t1.x+m,t1.y,n2,1); pz.push({pts:t2.pts,z0:0,w:W,col}); }
+  else { const t1=tramo(0,0,n1,1); pz.push({pts:t1.pts,z0:0,w:W,col});
+    pz.push({pts:[[t1.x,0],[t1.x+m,0],[t1.x+m,t1.y],[t1.x,t1.y]],z0:0,w:2*W,col:0xffc247});
+    const t2=tramo(t1.x,t1.y,n2,-1); pz.push({pts:t2.pts,z0:W,w:W,col}); }
+  pon3D(pz);
+}
+function marco(w,h){ // escala para que quepa en 700x230
+  const s=Math.min(560/w,170/h); return {s,x0:40,y0:200};
+}
+function dibRampa(h,L,ok,tramos){
+  // tramos inclinados iguales y, entre ellos, mesetas horizontales de 1,5 m
+  const M=150, W=L+(tramos-1)*M, {s,x0,y0}=marco(W,h), col=ok?'#3fd68a':'#ff5c5c';
+  const lt=L/tramos, ht=h/tramos;
+  // si queda muy plana, se exagera la altura para que se vea (se indica en el dibujo)
+  const ex=Math.max(1,Math.min(5,Math.floor(120/(h*s)))), sy=s*ex;
+  let g=`<line x1="20" y1="${y0}" x2="680" y2="${y0}" stroke="#2a6d6a"/>`;
+  let x=x0, y=y0, pts=`${x0},${y0}`;
+  for(let k=0;k<tramos;k++){
+    const xa=x, ya=y; x+=lt*s; y-=ht*sy; pts+=` ${x},${y}`;
+    g+=`<text x="${(xa+x)/2}" y="${y0+18}" fill="#9fc9c4" font-size="12" text-anchor="middle">${f1(lt/100)} m</text>`;
+    if(k<tramos-1){ const xm=x; x+=M*s; pts+=` ${x},${y}`;
+      g+=`<line x1="${xm}" y1="${y}" x2="${x}" y2="${y}" stroke="#ffc247" stroke-width="4"/>`;
+      g+=`<text x="${(xm+x)/2}" y="${y-8}" fill="#ffc247" font-size="11" text-anchor="middle">meseta 1,5 m</text>`; }
+  }
+  pts+=` ${x},${y0}`;
+  g=`<polygon points="${pts}" fill="${col}22" stroke="${col}" stroke-width="2"/>`+g;
+  g+=`<text x="${x+8}" y="${y0-h*sy/2}" fill="#9fc9c4" font-size="13">${f1(h)} cm</text>`;
+  if(ex>1) g+=`<text x="676" y="26" fill="#7fb5af" font-size="12" text-anchor="end">altura exagerada ×${ex}</text>`;
+  g+=`<text x="24" y="26" fill="#9fc9c4" font-size="14">Longitud total en planta: ${f1(W/100)} m${tramos>1?` (${tramos} tramos + ${tramos-1} meseta${tramos>2?'s':''})`:''}</text>`;
+  $('dib').innerHTML=g;
+}
+function dibEscalera(h,n,n1,C,H,M,tr,ok){
+  const col=ok?'#3fd68a':'#ff5c5c', n2=n-n1;
+  const W = tr==='1'?n*H : tr==='2r'?(n1-1)*H+M+n2*H : Math.max(n1,n2)*H+M;
+  const {s,x0,y0}=marco(W,h);
+  let x=x0, y=y0, p=`${x0},${y0}`;
+  const sube=(k,dir)=>{ for(let i=0;i<k;i++){ y-=C*s; p+=` ${x},${y}`; if(i<k-1){ x+=dir*H*s; p+=` ${x},${y}`; } } };
+  let g=`<line x1="20" y1="${y0}" x2="680" y2="${y0}" stroke="#2a6d6a"/>`;
+  if(tr==='1'){ sube(n,1); x+=H*s; p+=` ${x},${y} ${x},${y0}`;
+    g+=`<polygon points="${p}" fill="${col}22" stroke="${col}" stroke-width="2"/>`; }
+  else if(tr==='2r'){ sube(n1,1); const xm=x; x+=M*s; p+=` ${x},${y}`;
+    g+=`<line x1="${xm}" y1="${y}" x2="${x}" y2="${y}" stroke="#ffc247" stroke-width="4"/><text x="${(xm+x)/2}" y="${y-8}" fill="#ffc247" font-size="11" text-anchor="middle">meseta ${f1(M/100)} m</text>`;
+    const ym=y; sube(n2,1); x+=H*s; p+=` ${x},${y} ${x},${y0}`;
+    g=`<polygon points="${p}" fill="${col}22" stroke="${col}" stroke-width="2"/>`+g+`<line x1="${xm}" y1="${ym}" x2="${xm+M*s}" y2="${ym}" stroke="#ffc247" stroke-width="4"/><text x="${xm+M*s/2}" y="${ym-8}" fill="#ffc247" font-size="11" text-anchor="middle">meseta ${f1(M/100)} m</text>`; }
+  else { // ida y vuelta: primer tramo hacia la derecha, meseta, segundo tramo de vuelta (en alzado se superponen)
+    sube(n1,1); const xm=x; x+=M*s; const ym=y;
+    let p2=`${x},${y}`; const x2s=x; let y2=y, xx=x;
+    for(let i=0;i<n2;i++){ y2-=C*s; p2+=` ${xx},${y2}`; if(i<n2-1){ xx-=H*s; p2+=` ${xx},${y2}`; } }
+    xx-=H*s; p2+=` ${xx},${y2}`;
+    g+=`<polygon points="${p} ${xm+M*s},${ym} ${xm+M*s},${y0}" fill="${col}22" stroke="${col}" stroke-width="2"/>`;
+    g+=`<polyline points="${p2}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="5 3"/>`;
+    g+=`<line x1="${xm}" y1="${ym}" x2="${xm+M*s}" y2="${ym}" stroke="#ffc247" stroke-width="4"/><text x="${xm+M*s/2}" y="${ym-8}" fill="#ffc247" font-size="11" text-anchor="end">meseta ${f1(M/100)} m</text>`;
+    g+=`<text x="676" y="${y0-8}" fill="#7fb5af" font-size="11" text-anchor="end">2.º tramo de vuelta (discontinuo)</text>`;
+  }
+  g+=`<text x="24" y="26" fill="#9fc9c4" font-size="14">Peldaño: contrahuella ${f1(C)} cm · huella ${f1(H)} cm</text>`;
+  g+=`<text x="${Math.min(640,x0+W*s+8)}" y="${y0-h*s/2}" fill="#9fc9c4" font-size="13">${f1(h)} cm</text>`;
+  $('dib').innerHTML=g;
+}
+function pon3D(pz){ window.__piezas=pz; if(window.modelo3D) window.modelo3D(pz); }
+function calc(){
+  $('bR').classList.toggle('on',modo==='rampa'); $('bE').classList.toggle('on',modo==='escalera');
+  $('lL').hidden=modo!=='rampa'; $('lC').hidden=modo!=='escalera'; $('fH').hidden=modo!=='escalera';
+  modo==='rampa'?rampa():escalera();
+}
+calc();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const caja=document.getElementById('v3');
+const ren=new THREE.WebGLRenderer({antialias:true}); ren.setPixelRatio(Math.min(2,devicePixelRatio)); caja.appendChild(ren.domElement);
+const esc=new THREE.Scene(); esc.background=new THREE.Color(0x02100f);
+const cam=new THREE.PerspectiveCamera(40,2,0.05,500);
+const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.autoRotate=true; ctl.autoRotateSpeed=1.2;
+ren.domElement.addEventListener('pointerdown',()=>ctl.autoRotate=false);
+esc.add(new THREE.HemisphereLight(0xdffcf7,0x0b2a28,1.2));
+const sol=new THREE.DirectionalLight(0xffffff,1.6); sol.position.set(6,10,8); esc.add(sol);
+let grupo=new THREE.Group(), rejilla=null; esc.add(grupo);
+function persona(){ // figura de 1,75 m para dar escala
+  const g=new THREE.Group(), mat=new THREE.MeshStandardMaterial({color:0x9fc9c4,roughness:.8});
+  const cuerpo=new THREE.Mesh(new THREE.CapsuleGeometry(0.2,1.05,4,12),mat); cuerpo.position.y=0.725; g.add(cuerpo);
+  const cab=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,12),mat); cab.position.y=1.6; g.add(cab); return g; }
+window.modelo3D=(pz)=>{
+  esc.remove(grupo); grupo.traverse(o=>{o.geometry&&o.geometry.dispose()}); grupo=new THREE.Group();
+  let xmin=1e9,xmax=-1e9,ymax=0,zmax=0;
+  for(const p of pz){
+    const sh=new THREE.Shape(p.pts.map(([x,y])=>new THREE.Vector2(x,y)));
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:p.w,bevelEnabled:false}); geo.translate(0,0,p.z0);
+    const me=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:p.col,roughness:.65,metalness:.05}));
+    me.userData={pieza:true,col:p.col,pts:p.pts};
+    me.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),new THREE.LineBasicMaterial({color:0x062a2e})));
+    grupo.add(me);
+    p.pts.forEach(([x,y])=>{xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymax=Math.max(ymax,y)}); zmax=Math.max(zmax,p.z0+p.w);
+  }
+  const fig=persona(); fig.position.set(xmin-0.6,0,zmax/2); grupo.add(fig);
+  const cx=(xmin+xmax)/2, cz=zmax/2; grupo.position.set(-cx,0,-cz); esc.add(grupo);
+  if(rejilla) esc.remove(rejilla);
+  const tam=Math.ceil(Math.max(xmax-xmin,zmax)+4); rejilla=new THREE.GridHelper(tam,tam,0x2a6d6a,0x123c3a); esc.add(rejilla);
+  const r=Math.max(xmax-xmin,zmax,ymax*2,3);
+  ctl.target.set(0,ymax/2,0); cam.position.set(r*0.4,r*0.32+ymax,r*0.7); ctl.update();
+};
+if(window.__piezas) window.modelo3D(window.__piezas);
+// ---------- exportación: DXF (3DFACE + alzado 2D) y COLLADA .dae para SketchUp, dentro de un ZIP ----------
+function triangulos(){ // [{col, capa, tris:[[x,y,z]x3...]}] en coordenadas reales (metros, y = altura)
+  const out=[];
+  grupo.children.forEach(m=>{ if(!m.userData.pieza) return; const a=m.geometry.getAttribute('position'), idx=m.geometry.index, tris=[];
+    const v=i=>[a.getX(i),a.getY(i),a.getZ(i)];
+    const n=idx?idx.count:a.count; for(let k=0;k<n;k+=3){ const i0=idx?idx.getX(k):k, i1=idx?idx.getX(k+1):k+1, i2=idx?idx.getX(k+2):k+2; tris.push([v(i0),v(i1),v(i2)]); }
+    out.push({col:m.userData.col, capa:m.userData.col===0xffc247?'MESETAS':'MODELO_3D', tris, pts:m.userData.pts}); });
+  return out;
+}
+const r4=x=>(Math.round(x*1e4)/1e4).toString();
+function dxf(piezas){
+  const L=[]; const e=(...kv)=>{ for(let i=0;i<kv.length;i+=2) L.push(String(kv[i]),String(kv[i+1])); };
+  e(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,6,0,'ENDSEC');
+  e(0,'SECTION',2,'TABLES',0,'TABLE',2,'LAYER',70,3);
+  [['MODELO_3D',3],['MESETAS',30],['ALZADO_2D',4]].forEach(([n,c])=>e(0,'LAYER',2,n,70,0,62,c,6,'CONTINUOUS'));
+  e(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES');
+  let hmax=0, zmax=0;
+  for(const p of piezas){ for(const t of p.tris){ // DXF: X = largo, Y = -ancho, Z = altura
+      const q=t.map(([x,y,z])=>[x,-z,y]); q.forEach(v=>{hmax=Math.max(hmax,v[2]); zmax=Math.max(zmax,-v[1]);});
+      e(0,'3DFACE',8,p.capa); [0,1,2,2].forEach((j,k)=>e(10+k,r4(q[j][0]),20+k,r4(q[j][1]),30+k,r4(q[j][2])));
+  } }
+  // alzado 2D: el perfil de cada pieza, dibujado en planta junto al modelo (Y desplazado)
+  const dy=zmax+1;
+  for(const p of piezas){ const P=p.pts; for(let i=0;i<P.length;i++){ const a=P[i], b=P[(i+1)%P.length];
+      e(0,'LINE',8,'ALZADO_2D',10,r4(a[0]),20,r4(a[1]+dy),30,0,11,r4(b[0]),21,r4(b[1]+dy),31,0); } }
+  e(0,'ENDSEC',0,'EOF'); return L.join('\r\n')+'\r\n';
+}
+function dae(piezas){
+  const hex=c=>[(c>>16&255)/255,(c>>8&255)/255,(c&255)/255].map(x=>x.toFixed(3)).join(' ');
+  const cols=[...new Set(piezas.map(p=>p.col))];
+  let fx='',mt='',ge='',nd='';
+  cols.forEach((c,i)=>{ fx+=`<effect id="ef${i}"><profile_COMMON><technique sid="t"><lambert><diffuse><color>${hex(c)} 1</color></diffuse></lambert></technique></profile_COMMON></effect>`;
+    mt+=`<material id="m${i}" name="${c===0xffc247?'meseta':'tramo'}${i}"><instance_effect url="#ef${i}"/></material>`; });
+  piezas.forEach((p,k)=>{ const v=[], ix=[]; p.tris.forEach(t=>t.forEach(q=>{ ix.push(v.length/3); v.push(...q.map(r4)); }));
+    const mi=cols.indexOf(p.col);
+    ge+=`<geometry id="g${k}" name="pieza${k}"><mesh><source id="g${k}p"><float_array id="g${k}a" count="${v.length}">${v.join(' ')}</float_array><technique_common><accessor source="#g${k}a" count="${v.length/3}" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source><vertices id="g${k}v"><input semantic="POSITION" source="#g${k}p"/></vertices><triangles material="m${mi}" count="${ix.length/3}"><input semantic="VERTEX" source="#g${k}v" offset="0"/><p>${ix.join(' ')}</p></triangles></mesh></geometry>`;
+    nd+=`<node id="n${k}" name="pieza${k}"><instance_geometry url="#g${k}"><bind_material><technique_common><instance_material symbol="m${mi}" target="#m${mi}"/></technique_common></bind_material></instance_geometry></node>`; });
+  return `<?xml version="1.0" encoding="utf-8"?>\n<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1"><asset><contributor><authoring_tool>Gemelo Digital CIFP Someso · Rampas y escaleras</authoring_tool></contributor><unit name="meter" meter="1"/><up_axis>Y_UP</up_axis></asset><library_effects>${fx}</library_effects><library_materials>${mt}</library_materials><library_geometries>${ge}</library_geometries><library_visual_scenes><visual_scene id="escena">${nd}</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#escena"/></scene></COLLADA>`;
+}
+// ZIP sin compresión (método "store")
+const CRC=(()=>{const t=new Uint32Array(256); for(let n=0;n<256;n++){let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0;} return t;})();
+const crc32=b=>{let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0;};
+function zip(archivos){ // [{nombre, texto}]
+  const enc=new TextEncoder(), partes=[], central=[]; let off=0;
+  for(const a of archivos){ const nm=enc.encode(a.nombre), dat=enc.encode(a.texto), c=crc32(dat);
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(8,0,true);
+    h.setUint32(14,c,true); h.setUint32(18,dat.length,true); h.setUint32(22,dat.length,true); h.setUint16(26,nm.length,true);
+    partes.push(new Uint8Array(h.buffer),nm,dat);
+    const ce=new DataView(new ArrayBuffer(46)); ce.setUint32(0,0x02014b50,true); ce.setUint16(4,20,true); ce.setUint16(6,20,true);
+    ce.setUint32(16,c,true); ce.setUint32(20,dat.length,true); ce.setUint32(24,dat.length,true); ce.setUint16(28,nm.length,true); ce.setUint32(42,off,true);
+    central.push(new Uint8Array(ce.buffer),nm); off+=30+nm.length+dat.length; }
+  const tamC=central.reduce((s,x)=>s+x.length,0), fin=new DataView(new ArrayBuffer(22));
+  fin.setUint32(0,0x06054b50,true); fin.setUint16(8,archivos.length,true); fin.setUint16(10,archivos.length,true); fin.setUint32(12,tamC,true); fin.setUint32(16,off,true);
+  const todo=[...partes,...central,new Uint8Array(fin.buffer)], out=new Uint8Array(todo.reduce((s,x)=>s+x.length,0)); let p=0; todo.forEach(x=>{out.set(x,p); p+=x.length;}); return out;
+}
+const bExp=document.getElementById('bExp'); bExp.disabled=false;
+bExp.onclick=()=>{
+  const pz=triangulos(); if(!pz.length) return;
+  const base=(document.getElementById('bR').classList.contains('on')?'rampa':'escalera')+'_'+document.getElementById('h').value+'cm';
+  const bytes=zip([{nombre:base+'.dxf',texto:dxf(pz)},{nombre:base+'.dae',texto:dae(pz)},
+    {nombre:'LEEME.txt',texto:'Gemelo Digital CIFP Someso · Rampas y escaleras accesibles\r\n\r\n'+base+'.dxf  -> AutoCAD, BricsCAD, LibreCAD... (capas MODELO_3D, MESETAS y ALZADO_2D). Medidas en metros.\r\n'+base+'.dae  -> SketchUp: Archivo > Importar > COLLADA (.dae). Medidas en metros.\r\n\r\nComprobación orientativa: el proyecto se justifica siempre con el CTE vigente.\r\n'}]);
+  const nombre=base+'.zip';
+  if(window.parent!==window){ window.parent.postMessage({gemeloDescarga:{nombre,datos:bytes.buffer}},'*',[bytes.buffer]); }
+  else { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([bytes],{type:'application/zip'})); a.download=nombre; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+};
+function tamano(){ const w=caja.clientWidth,h=caja.clientHeight; ren.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+new ResizeObserver(tamano).observe(caja); tamano();
+ren.setAnimationLoop(()=>{ ctl.update(); ren.render(esc,cam); });
+</script></html>

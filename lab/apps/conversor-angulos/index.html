@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><style>
+body{margin:0;font-family:system-ui,sans-serif;background:#041c20;color:#e9fffb;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#062a2e;border:1px solid #2a6d6a;border-radius:12px;padding:22px 26px;width:min(420px,92vw)}
+h1{font-size:18px;margin:0 0 14px}label{display:block;font-size:13px;color:#9fc9c4;margin-top:12px}
+input{width:100%;box-sizing:border-box;font-size:20px;padding:8px 10px;border-radius:8px;border:1px solid #2a6d6a;background:#02100f;color:#fff}
+small{color:#7fb5af}</style><div class="c"><h1>Conversor de ángulos</h1>
+<label>Grados sexagesimales (°)<input id=g type=number step=any value=90></label>
+<label>Grados centesimales (gon)<input id=c type=number step=any></label>
+<label>Radianes (rad)<input id=r type=number step=any></label>
+<p><small>Recuerda: 360° = 400 gon = 2π rad</small></p></div><script>
+const g=document.getElementById('g'),c=document.getElementById('c'),r=document.getElementById('r'),f=v=>+v.toFixed(6);
+const deG=()=>{c.value=f(g.value*400/360);r.value=f(g.value*Math.PI/180)};
+g.oninput=deG;c.oninput=()=>{g.value=f(c.value*360/400);r.value=f(c.value*Math.PI/200)};
+r.oninput=()=>{g.value=f(r.value*180/Math.PI);c.value=f(r.value*200/Math.PI)};deG();</script></html>

@@ -1,0 +1,19 @@
+{
+  "id": "at-madera",
+  "nombre": "Aula tecnológica de Madera",
+  "tipo": "aula-tecnologica",
+  "familia": "Madera, Mueble y Corcho",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

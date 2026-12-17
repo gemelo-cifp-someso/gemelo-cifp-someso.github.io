@@ -1,0 +1,25 @@
+{
+  "_instrucciones": "Lista de elementos del Laboratorio. Cada elemento: tipo ('3d' o 'app'), titulo, familia (nombre exacto de la familia), autor, desc (una o dos frases), fuente (ruta del archivo dentro de docs/) y, opcionales, miniatura (ruta de una imagen) y ejemplo (true para marcarlo como EJEMPLO). Ver docs/lab/LEEME.md.",
+  "elementos": [
+    {
+      "id": "ej-angulos",
+      "tipo": "app",
+      "ejemplo": true,
+      "titulo": "Conversor de ángulos",
+      "familia": "Edificación y Obra Civil",
+      "autor": "Ejemplo",
+      "desc": "Grados sexagesimales ↔ centesimales (gon) ↔ radianes, para topografía.",
+      "fuente": "lab/apps/conversor-angulos/index.html"
+    },
+    {
+      "id": "ej-rampas",
+      "tipo": "app",
+      "ejemplo": true,
+      "titulo": "Rampas y escaleras accesibles",
+      "familia": "Edificación y Obra Civil",
+      "autor": "Ejemplo",
+      "desc": "Mete el desnivel: calcula la rampa o la escalera, la dibuja y comprueba si cumple el CTE DB-SUA.",
+      "fuente": "lab/apps/rampas-escaleras/index.html"
+    }
+  ]
+}

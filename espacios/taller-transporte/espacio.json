@@ -1,0 +1,19 @@
+{
+  "id": "taller-transporte",
+  "nombre": "Taller de Transporte y Mantenimiento de Vehículos",
+  "tipo": "taller",
+  "familia": "Transporte y Mantenimiento de Vehículos",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

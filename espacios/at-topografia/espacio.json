@@ -1,0 +1,19 @@
+{
+  "id": "at-topografia",
+  "nombre": "Aula tecnológica de Topografía",
+  "tipo": "aula-tecnologica",
+  "familia": "Edificación y Obra Civil",
+  "estado": "construccion",
+  "responsable": "Alberto Carro",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

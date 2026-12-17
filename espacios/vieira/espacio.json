@@ -1,0 +1,19 @@
+{
+  "id": "vieira",
+  "nombre": "La Vieira",
+  "tipo": "singular",
+  "familia": null,
+  "estado": "construccion",
+  "responsable": "Manuel Sanmartín",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

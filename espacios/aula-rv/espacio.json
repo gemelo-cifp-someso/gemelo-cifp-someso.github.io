@@ -1,0 +1,23 @@
+{
+  "id": "aula-rv",
+  "nombre": "Aula de realidad virtual",
+  "tipo": "singular",
+  "familia": null,
+  "estado": "publicado",
+  "responsable": "Alberto Carro",
+  "ubicacion": {
+    "edificio": "Edificio de Edificación",
+    "planta": "",
+    "punto": [
+      5.2,
+      53.8
+    ]
+  },
+  "descripcion": "Aula con 10 gafas de realidad virtual (6 Meta Quest 3 y 4 Pico) y 22 simuladores de SAVI y del Ministerio.",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": "",
+  "accion": "aularv"
+}

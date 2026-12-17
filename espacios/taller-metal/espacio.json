@@ -1,0 +1,19 @@
+{
+  "id": "taller-metal",
+  "nombre": "Taller de Metal",
+  "tipo": "taller",
+  "familia": "Fabricación Mecánica",
+  "estado": "construccion",
+  "responsable": "Javier Miragaya y Teresa Fernández",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

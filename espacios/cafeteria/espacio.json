@@ -1,0 +1,19 @@
+{
+  "id": "cafeteria",
+  "nombre": "Cafetería",
+  "tipo": "servicio",
+  "familia": null,
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

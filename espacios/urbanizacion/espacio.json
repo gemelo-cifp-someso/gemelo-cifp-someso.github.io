@@ -1,0 +1,19 @@
+{
+  "id": "urbanizacion",
+  "nombre": "Urbanización y exteriores",
+  "tipo": "exterior",
+  "familia": null,
+  "estado": "construccion",
+  "responsable": "Marcos Seijo",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

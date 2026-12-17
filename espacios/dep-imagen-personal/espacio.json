@@ -1,0 +1,19 @@
+{
+  "id": "dep-imagen-personal",
+  "nombre": "Departamento de Imagen Personal",
+  "tipo": "departamento",
+  "familia": "Imagen Personal",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

@@ -1,0 +1,19 @@
+{
+  "id": "at-edificacion",
+  "nombre": "Aula tecnológica de Edificación",
+  "tipo": "aula-tecnologica",
+  "familia": "Edificación y Obra Civil",
+  "estado": "construccion",
+  "responsable": "Marcos Seijo",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

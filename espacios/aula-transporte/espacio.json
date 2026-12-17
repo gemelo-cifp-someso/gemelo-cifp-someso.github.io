@@ -1,0 +1,19 @@
+{
+  "id": "aula-transporte",
+  "nombre": "Aula de Transporte y Mantenimiento de Vehículos",
+  "tipo": "aula",
+  "familia": "Transporte y Mantenimiento de Vehículos",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

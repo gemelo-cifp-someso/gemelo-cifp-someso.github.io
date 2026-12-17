@@ -1,0 +1,19 @@
+{
+  "id": "biblioteca",
+  "nombre": "Biblioteca",
+  "tipo": "servicio",
+  "familia": null,
+  "estado": "construccion",
+  "responsable": "Sumay",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

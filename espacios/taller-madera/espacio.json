@@ -1,0 +1,19 @@
+{
+  "id": "taller-madera",
+  "nombre": "Taller de Madera",
+  "tipo": "taller",
+  "familia": "Madera, Mueble y Corcho",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

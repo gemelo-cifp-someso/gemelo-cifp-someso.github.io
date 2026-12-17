@@ -1,0 +1,31 @@
+{
+  "id": "aula-edificacion",
+  "nombre": "Aula de Edificación",
+  "tipo": "aula",
+  "familia": "Edificación y Obra Civil",
+  "estado": "construccion",
+  "responsable": "Sumay",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": "",
+  "sensores": {
+    "fase": "piloto",
+    "magnitudes": [
+      "ocupacion",
+      "co2",
+      "temperatura",
+      "humedad",
+      "ruido",
+      "radon"
+    ],
+    "dispositivos": []
+  }
+}

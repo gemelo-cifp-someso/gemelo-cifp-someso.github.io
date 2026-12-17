@@ -1,0 +1,19 @@
+{
+  "id": "aula-madera",
+  "nombre": "Aula de Madera",
+  "tipo": "aula",
+  "familia": "Madera, Mueble y Corcho",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

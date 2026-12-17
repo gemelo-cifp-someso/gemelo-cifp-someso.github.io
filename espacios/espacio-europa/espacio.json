@@ -1,0 +1,20 @@
+{
+  "id": "espacio-europa",
+  "nombre": "Espacio Europa",
+  "tipo": "singular",
+  "familia": null,
+  "estado": "publicado",
+  "responsable": "Alberto Carro",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "Zona verde entre el edificio de Edificación y los talleres de Metal, sobre la que han versado los proyectos de excelencia del centro.",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": "",
+  "accion": "lugar:europa"
+}

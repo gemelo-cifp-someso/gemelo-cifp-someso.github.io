@@ -1,0 +1,31 @@
+{
+  "id": "taller-construccion",
+  "nombre": "Taller de Construcción",
+  "tipo": "taller",
+  "familia": "Edificación y Obra Civil",
+  "estado": "construccion",
+  "responsable": "Manuel Sanmartín",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": "",
+  "sensores": {
+    "fase": "piloto",
+    "magnitudes": [
+      "ocupacion",
+      "co2",
+      "temperatura",
+      "humedad",
+      "ruido",
+      "radon"
+    ],
+    "dispositivos": []
+  }
+}

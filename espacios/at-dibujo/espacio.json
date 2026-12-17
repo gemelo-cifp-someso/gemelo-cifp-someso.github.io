@@ -1,0 +1,19 @@
+{
+  "id": "at-dibujo",
+  "nombre": "Aula tecnológica de Dibujo",
+  "tipo": "aula-tecnologica",
+  "familia": "Edificación y Obra Civil",
+  "estado": "construccion",
+  "responsable": "Sumay",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

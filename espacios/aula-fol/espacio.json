@@ -1,0 +1,19 @@
+{
+  "id": "aula-fol",
+  "nombre": "Aula de FOL",
+  "tipo": "aula",
+  "familia": "FOL",
+  "estado": "construccion",
+  "responsable": "Marisa",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

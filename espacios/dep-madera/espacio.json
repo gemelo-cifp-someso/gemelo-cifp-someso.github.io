@@ -1,0 +1,19 @@
+{
+  "id": "dep-madera",
+  "nombre": "Departamento de Madera, Mueble y Corcho",
+  "tipo": "departamento",
+  "familia": "Madera, Mueble y Corcho",
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}

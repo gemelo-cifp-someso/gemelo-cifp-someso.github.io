@@ -1,0 +1,41 @@
+{
+  "_formato": "Contrato de datos de SOMESO EN VIVO. Mientras \"simulado\" sea true, el visor muestra la etiqueta SIMULACIÓN. Ver docs/en-vivo/LEEME.md.",
+  "simulado": true,
+  "actualizado": "2026-12-11T23:55:00+01:00",
+  "centro": {
+    "ocupacion": 412,
+    "co2": 640,
+    "radon": 95,
+    "temperatura": 20.5,
+    "humedad": 52,
+    "ruido": 48,
+    "aparcamiento": {
+      "libres": 38,
+      "total": 120
+    }
+  },
+  "espacios": [
+    {
+      "id": "aula-edificacion",
+      "valores": {
+        "ocupacion": 22,
+        "co2": 580,
+        "radon": 88,
+        "temperatura": 21.0,
+        "humedad": 50,
+        "ruido": 46
+      }
+    },
+    {
+      "id": "taller-construccion",
+      "valores": {
+        "ocupacion": 15,
+        "co2": 1050,
+        "radon": 110,
+        "temperatura": 17.5,
+        "humedad": 63,
+        "ruido": 72
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "espacios-smart",
+  "nombre": "Espacios Smart",
+  "tipo": "singular",
+  "familia": null,
+  "estado": "construccion",
+  "responsable": "",
+  "ubicacion": {
+    "edificio": "Varios puntos del centro",
+    "planta": "",
+    "punto": null
+  },
+  "descripcion": "Puntos de reunión, charla y estudio repartidos por el centro, para uso y disfrute del alumnado. Proyecto de Excelencia 2.",
+  "equipamiento": [],
+  "actividades": [],
+  "fotos": [],
+  "foto360": "",
+  "video": ""
+}
