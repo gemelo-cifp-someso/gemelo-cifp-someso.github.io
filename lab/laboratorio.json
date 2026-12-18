@@ -2,6 +2,16 @@
   "_instrucciones": "Lista de elementos del Laboratorio. Cada elemento: tipo ('3d' o 'app'), titulo, familia (nombre exacto de la familia), autor, desc (una o dos frases), fuente (ruta del archivo dentro de docs/) y, opcionales, miniatura (ruta de una imagen) y ejemplo (true para marcarlo como EJEMPLO). Ver docs/lab/LEEME.md.",
   "elementos": [
     {
+      "id": "tensions-viga-3d",
+      "tipo": "app",
+      "titulo": "Tensións e esforzos en viga biapoiada",
+      "familia": "Edificación y Obra Civil",
+      "autor": "Manuel Sanmartín",
+      "desc": "Viga en 3D con diagramas de cortantes e flectores e un corte móbil para ver as tensións normais e cortantes en sección rectangular, en T e dobre T.",
+      "fuente": "lab/apps/tensions-viga-3d/index.html",
+      "miniatura": "lab/miniaturas/tensions-viga-3d.jpg"
+    },
+    {
       "id": "ensaio-viga-formigon-armado",
       "tipo": "app",
       "titulo": "Ensaio de vigas de formigón armado",
